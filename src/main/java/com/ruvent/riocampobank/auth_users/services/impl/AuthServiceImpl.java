@@ -89,7 +89,7 @@ public class AuthServiceImpl implements AuthService {
 
         // SEND A WELCOME EMAIL
         Map<String, Object> vars = new HashMap<>();
-        vars.put("name: ", savedUser.getFirstName());
+        vars.put("name", savedUser.getFirstName());
 
         NotificationDTO notificationDTO = NotificationDTO.builder()
                 .recipient(savedUser.getEmail())
@@ -102,10 +102,10 @@ public class AuthServiceImpl implements AuthService {
 
         // SEND ACCOUNT DETAILS / CREATION EMAIL
         Map<String, Object> accountVars = new HashMap<>();
-        accountVars.put("name: ", savedUser.getFirstName());
-//        accountVars.put("accountNumber: ", savedAccount.getAccountNumber());
-        accountVars.put("accountType: ", AccountType.SAVINGS.name());
-        accountVars.put("currency: ", Currency.USD);
+        accountVars.put("name", savedUser.getFirstName());
+//        accountVars.put("accountNumber", savedAccount.getAccountNumber());
+        accountVars.put("accountType", AccountType.SAVINGS.name());
+        accountVars.put("currency", Currency.USD);
 
         NotificationDTO accountCreatedEmail = NotificationDTO.builder()
                 .recipient(savedUser.getEmail())
@@ -143,7 +143,7 @@ public class AuthServiceImpl implements AuthService {
 
         return Response.<LoginResponse>builder()
                 .statusCode(HttpStatus.OK.value())
-                .message("Login Succesfully completed")
+                .message("Login Successfully completed")
                 .data(loginResponse)
                 .build();
     }
@@ -168,7 +168,7 @@ public class AuthServiceImpl implements AuthService {
 
         // send email reset link out
         Map<String, Object> templateVariables = new HashMap<>();
-        templateVariables.put("name ", user.getFirstName());
+        templateVariables.put("name", user.getFirstName());
         templateVariables.put("resetLink", resetLink + code);
 
         NotificationDTO notificationDTO = NotificationDTO.builder()
@@ -212,7 +212,7 @@ public class AuthServiceImpl implements AuthService {
 
         // Send a confirmation email
         Map<String, Object> templateVariables = new HashMap<>();
-        templateVariables.put("name ", user.getFirstName());
+        templateVariables.put("name", user.getFirstName());
 
         NotificationDTO confirmationEmail = NotificationDTO.builder()
                 .recipient(user.getEmail())
