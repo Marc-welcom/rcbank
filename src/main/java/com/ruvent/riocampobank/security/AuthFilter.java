@@ -27,16 +27,16 @@ public class AuthFilter extends OncePerRequestFilter {
 
     private final TokenService tokenService;
     private final CustomAuthenticationEntryPoint customAuthenticationEntryPoint;
-    private CustomUserDetailsService customUserDetailsService;
+    private final CustomUserDetailsService customUserDetailsService;
 
-
+    // 1. Intercepter + traiter les req. HTTP avant qu'elles n'atteignent les controller
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain)
             throws ServletException, IOException {
 
-        String token = getTokenFromRequest(request);
+        String token = getTokenFromRequest(request); // 2. Extraire et valider le token du header Authorization
 
         if (token != null) {
             String email;
@@ -48,7 +48,7 @@ public class AuthFilter extends OncePerRequestFilter {
                 customAuthenticationEntryPoint.commence(request, response, authenticationException);
                 return;
             }
-
+            // 3. Authentifier l'utilisateur
             UserDetails userDetails = customUserDetailsService.loadUserByUsername(email);
 
             if(StringUtils.hasText(email) && tokenService.isTokenValid(token, userDetails)) {
@@ -64,7 +64,7 @@ public class AuthFilter extends OncePerRequestFilter {
         }
 
         try {
-            filterChain.doFilter(request, response);
+            filterChain.doFilter(request, response); // 4. Continuer la chaîne de filtres
         }catch (Exception e){
             log.error(e.getMessage());
         }
